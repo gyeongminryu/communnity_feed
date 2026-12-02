@@ -4,13 +4,12 @@ import java.util.Objects;
 
 public class User {
     private final Long id;
-    private final String name;
-    private final String profileImageUrl;
+    private final UserInfo userInfo;
 
-    public User(Long id, String name, String profileImageUrl) {
+
+    public User(Long id, UserInfo userInfo) {
         this.id = id;
-        this.name = name;
-        this.profileImageUrl = profileImageUrl;
+        this.userInfo = userInfo; //UserInfo info = new UserInfo("김철수", "profile.jpg");가 전달되는 셈
     }
 
     @Override
