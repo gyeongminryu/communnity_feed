@@ -1,7 +1,7 @@
 package org.sayscampus.post.domain.content;
 
 //검증 체크하는 부분을 추상화
- abstract class Content {
+abstract class Content {
     String contentText;
 
     protected Content(String contentText) { //왜 여기가 protected? 자식 클래스에서 호출할 수 있게 하기 위함
