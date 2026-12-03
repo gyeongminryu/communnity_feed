@@ -1,0 +1,17 @@
+package org.sayscampus.post.domain.content;
+
+//검증 체크하는 부분을 추상화
+ abstract class Content {
+    String contentText;
+
+    protected Content(String contentText) { //왜 여기가 protected? 자식 클래스에서 호출할 수 있게 하기 위함
+        checkText(contentText); //자식의 checkContext를 실행하는 것
+        this.contentText = contentText;
+    }
+
+    protected abstract void checkText(String contentText); //왜 여기가 protected? 자식 클래스에서 호출할 수 있게 하기 위함
+
+    public String getContentText() {
+        return contentText;
+    }
+}
