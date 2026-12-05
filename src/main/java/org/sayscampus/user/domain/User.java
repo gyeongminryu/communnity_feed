@@ -1,20 +1,22 @@
 package org.sayscampus.user.domain;
 
+import org.sayscampus.common.domain.PositiveIntegerCounter;
+
 import java.util.Objects;
 
 public class User {
     private final Long id;
     private final UserInfo userInfo;
-    private final UserRelationCounter followingCounter; //얼마나 팔로잉을 하고 있느닞
-    private final UserRelationCounter followerCounter; //얼마나 팔로잉을 하고 있느닞
+    private final PositiveIntegerCounter followingCounter; //얼마나 팔로잉을 하고 있느닞
+    private final PositiveIntegerCounter followerCounter; //얼마나 팔로잉을 하고 있느닞
 
 
 
     public User(Long id, UserInfo userInfo) {
         this.id = id;
         this.userInfo = userInfo; //UserInfo info = new UserInfo("김철수", "profile.jpg");가 전달되는 셈
-        this.followingCounter = new UserRelationCounter(); //전달 받은 거 없으니
-        this.followerCounter = new UserRelationCounter();
+        this.followingCounter = new PositiveIntegerCounter(); //전달 받은 거 없으니
+        this.followerCounter = new PositiveIntegerCounter();
     }
 
     //follow라는 행동을 하니까 여기에 들어가는건가?

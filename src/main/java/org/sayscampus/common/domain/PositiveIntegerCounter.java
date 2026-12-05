@@ -1,11 +1,13 @@
-package org.sayscampus.user.domain;
+package org.sayscampus.common.domain;
 
-public class UserRelationCounter {
+public class PositiveIntegerCounter {
+
     private int count;
 
-    public UserRelationCounter() {
+    public PositiveIntegerCounter() {
         count = 0;
     }
+
 
     public void increase(){
         count++;
@@ -18,4 +20,6 @@ public class UserRelationCounter {
 
         count--;
     }
+
+
 }

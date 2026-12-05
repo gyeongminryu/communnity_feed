@@ -1,5 +1,6 @@
 package org.sayscampus.post.domain;
 
+import org.sayscampus.common.domain.PositiveIntegerCounter;
 import org.sayscampus.user.domain.User;
 
 public class Post {
@@ -10,6 +11,10 @@ public class Post {
 
     private final PostContent content; //content VO로
 
+
+    //좋아요 기능
+    private final PositiveIntegerCounter likeCount;
+
     public Post(Long id, User author, PostContent content) {
         //생성자에서 유효성 체크
         if(author == null){
@@ -19,7 +24,34 @@ public class Post {
         this.id = id;
         this.author = author;
         this.content = content;
+
+
+        this.likeCount = new PositiveIntegerCounter();
     }
+
+
+    //좋아요 자체가 올라감
+    //좋아요 누르면 author의 좋아요 게시물 id 목록에 들어가게
+    //유효성 검증 - abstract로 빼려나
+    public void like(User user){ //좋아요 누른 user를 전달
+        if(this.author.equals(user) ){
+            throw new IllegalArgumentException();
+        }
+        //좋아요 누른 게시물인지?
+
+        this.likeCount.increase();
+    }
+
+
+    //좋아요 취소하면 줄어듬
+    //좋아요 취소하면 author의 좋아요 게시물 id 목록에서 빠짐
+
+    public void unlike(){
+        this.likeCount.decrease();
+    }
+
+
+
 }
 
 //게시글 텍스트/공개 대상을 입력받는다

@@ -17,7 +17,6 @@ public class CommentContent extends Content{
         if(contentText.length() > MAX_COMMENT_LENGTH) {
             throw new IllegalArgumentException();
         }
-
     }
 
 
