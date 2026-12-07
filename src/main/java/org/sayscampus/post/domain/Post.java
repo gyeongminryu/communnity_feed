@@ -1,6 +1,8 @@
 package org.sayscampus.post.domain;
 
 import org.sayscampus.common.domain.PositiveIntegerCounter;
+import org.sayscampus.post.domain.content.PostContent;
+import org.sayscampus.post.domain.content.PostPublicationState;
 import org.sayscampus.user.domain.User;
 
 public class Post {
@@ -10,7 +12,7 @@ public class Post {
     private final User author;
 
     private final PostContent content; //content VO로
-
+    private PostPublicationState state;
 
     //좋아요 기능
     private final PositiveIntegerCounter likeCount;
@@ -24,6 +26,7 @@ public class Post {
         this.id = id;
         this.author = author;
         this.content = content;
+        this.state = PostPublicationState.PUBLIC;
 
 
         this.likeCount = new PositiveIntegerCounter();
@@ -51,10 +54,12 @@ public class Post {
     }
 
     //게시물 update
-    public void updatePost(User user, String updateContent){
+    public void updatePost(User user, String updateContent,PostPublicationState state){
         if(!this.author.equals(user) ){
             throw new IllegalArgumentException();
         }
+        this.state = state;
+
         content.updateContent(updateContent);
     }
 

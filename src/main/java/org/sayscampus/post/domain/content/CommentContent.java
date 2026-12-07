@@ -1,5 +1,4 @@
-package org.sayscampus.post.domain;
-import org.sayscampus.post.domain.content.Content;
+package org.sayscampus.post.domain.content;
 
 public class CommentContent extends Content{
     private static final int MAX_COMMENT_LENGTH = 100;

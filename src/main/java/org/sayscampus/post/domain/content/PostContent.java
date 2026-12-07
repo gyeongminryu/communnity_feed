@@ -1,6 +1,4 @@
-package org.sayscampus.post.domain;
-
-import org.sayscampus.post.domain.content.Content;
+package org.sayscampus.post.domain.content;
 
 public class PostContent extends Content {
     private static final int MIN_POST_LENGTH = 5;

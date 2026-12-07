@@ -1,6 +1,8 @@
-package org.sayscampus.post.domain;
+package org.sayscampus.post.domain.comment;
 
 import org.sayscampus.common.domain.PositiveIntegerCounter;
+import org.sayscampus.post.domain.Post;
+import org.sayscampus.post.domain.content.CommentContent;
 import org.sayscampus.user.domain.User;
 
 public class Comment{
