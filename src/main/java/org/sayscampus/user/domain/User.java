@@ -11,7 +11,6 @@ public class User {
     private final PositiveIntegerCounter followerCounter; //얼마나 팔로잉을 하고 있느닞
 
 
-
     public User(Long id, UserInfo userInfo) {
         this.id = id;
         this.userInfo = userInfo; //UserInfo info = new UserInfo("김철수", "profile.jpg");가 전달되는 셈
@@ -56,6 +55,8 @@ public class User {
     private void decreaseFollwerCount(){
         followerCounter.decrease();
     }
+
+
 
     @Override
     public boolean equals(Object o) {

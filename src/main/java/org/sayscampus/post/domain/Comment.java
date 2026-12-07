@@ -39,4 +39,13 @@ public class Comment{
     public void unlike(){ //사용자 입장이 아닌 글
         this.likeCount.decrease();
     }
+
+    //업데이트
+    public void updateComment(User author, String updateContent){
+        if(!this.author.equals(author)){
+            throw new IllegalArgumentException();
+        }
+
+        this.content.updateContent(updateContent);
+    }
 }

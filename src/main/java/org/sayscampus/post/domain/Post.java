@@ -50,7 +50,13 @@ public class Post {
         this.likeCount.decrease();
     }
 
-
+    //게시물 update
+    public void updatePost(User user, String updateContent){
+        if(!this.author.equals(user) ){
+            throw new IllegalArgumentException();
+        }
+        content.updateContent(updateContent);
+    }
 
 }
 
