@@ -34,9 +34,6 @@ public class User {
 
 
     public void unfollow(User targetUser) {
-        if(this.equals(targetUser)) {
-            throw new IllegalArgumentException("Can't follow self");
-        }
 
         //팔로잉 카운트와 팔로우 카운트 확인 - 매번 증감하면서 같은 검증하는 것보다 VO로 생성 예정
         //1. 내가 팔로잉 하는 수 감소
